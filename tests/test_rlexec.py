@@ -51,3 +51,5 @@ def test_kalman_pairs_outperforms_static_ols_on_real_etfs() -> None:
     # Kalman adapts to 10Y tech beta drift: dramatically lower OOS tracking RMSE and max drawdown
     assert res.kalman_oos_rmse < 0.25 * res.ols_oos_rmse
     assert abs(res.kalman_max_dd) < abs(res.ols_max_dd)
+    assert abs(res.kalman_innov_acf1) < 0.20
+    assert res.kalman_nis_mean > 0.0

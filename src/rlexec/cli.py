@@ -58,10 +58,14 @@ def run_all(csv_path: Path, figures_dir: Path, out_dir: Path) -> None:
             {
                 "pair": pr.pair_name,
                 "ols_beta": pr.ols_beta,
+                "ols_oos_rmse": pr.ols_oos_rmse,
+                "kalman_oos_rmse": pr.kalman_oos_rmse,
                 "ols_sharpe": pr.ols_sharpe,
                 "ols_max_dd": pr.ols_max_dd,
                 "kalman_sharpe": pr.kalman_sharpe,
                 "kalman_max_dd": pr.kalman_max_dd,
+                "kalman_nis_mean": pr.kalman_nis_mean,
+                "kalman_innov_acf1": pr.kalman_innov_acf1,
             }
             for pr in (pair_qqq, pair_iwm)
         ],
@@ -79,7 +83,8 @@ def run_all(csv_path: Path, figures_dir: Path, out_dir: Path) -> None:
     for pr in (pair_qqq, pair_iwm):
         print(
             f"  - {pr.pair_name:10s}: Static OLS (RMSE={pr.ols_oos_rmse:.4f}, SR={pr.ols_sharpe:+.2f}, MaxDD={pr.ols_max_dd*100:.1f}%) vs "
-            f"Kalman Filter (RMSE={pr.kalman_oos_rmse:.4f}, SR={pr.kalman_sharpe:+.2f}, MaxDD={pr.kalman_max_dd*100:.1f}%)"
+            f"Kalman Filter (RMSE={pr.kalman_oos_rmse:.4f}, SR={pr.kalman_sharpe:+.2f}, MaxDD={pr.kalman_max_dd*100:.1f}%, "
+            f"NIS={pr.kalman_nis_mean:.2f}, ACF1={pr.kalman_innov_acf1:+.3f})"
         )
     print(f"Saved 2 SVG figures to {figures_dir}")
 

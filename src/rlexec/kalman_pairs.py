@@ -28,6 +28,8 @@ class PairsComparisonResult:
     kalman_sharpe: float
     kalman_max_dd: float
     kalman_equity: np.ndarray
+    kalman_nis_mean: float
+    kalman_innov_acf1: float
 
 
 def kalman_hedge_filter(
@@ -152,6 +154,10 @@ def run_kalman_vs_ols_pairs(
 
     ols_oos_rmse = float(np.sqrt(np.mean(ols_spread[train_window:] ** 2)))
     kf_oos_rmse = float(np.sqrt(np.mean(kf.innovation[train_window:] ** 2)))
+    z_oos = kf.z_score[train_window:]
+    nis_mean = float(np.mean(z_oos * z_oos))
+    zc = z_oos - float(np.mean(z_oos))
+    innov_acf1 = float(np.dot(zc[:-1], zc[1:]) / max(float(np.dot(zc, zc)), 1e-12))
 
     return PairsComparisonResult(
         pair_name=pair_name,
@@ -165,4 +171,6 @@ def run_kalman_vs_ols_pairs(
         kalman_sharpe=kf_sr,
         kalman_max_dd=kf_dd,
         kalman_equity=kf_eq,
+        kalman_nis_mean=nis_mean,
+        kalman_innov_acf1=innov_acf1,
     )
